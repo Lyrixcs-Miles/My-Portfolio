@@ -13,22 +13,8 @@ window.SITE = {
   // appointment schedule. Leave empty to hide the "Book a call" buttons.
   bookingUrl: 'https://calendly.com/lyrixcsmiles/30min',
 
-  // Paystack Payment Page links (Paystack dashboard → Payment Pages), one set per currency.
-  // Leave one empty and that package shows "Ask about this package" only.
-  paystack: {
-    zar: {
-      onepage: '', // One-page site: a page where the customer types the quoted amount (R650–R1,500)
-      starter: '', // Starter website: 50% deposit, R2,250
-      shopify: '', // Shopify store: 50% deposit, R4,250
-      care: '',    // Care plan: R650/month subscription (Paystack Plan)
-    },
-    usd: {
-      onepage: '', // One-page site: customer types the quoted amount ($200–$450)
-      starter: '', // Starter website: 50% deposit, $450
-      shopify: '', // Shopify store: 50% deposit, $900
-      care: '',    // Care plan: $150/month subscription
-    },
-  },
+  // Payments: no links needed. After the call, send the client a Paystack invoice
+  // (Paystack dashboard → Invoices). The pricing page explains this to visitors.
 };
 
 const DEFAULT_WA_MESSAGE = "Hi Richard, I saw your portfolio and I'd like to chat about a project.";

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" x-data="page()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="This page doesn't exist. Find Richard Mazhindu's work, pricing and contact details instead.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/resources/imgs/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/resources/imgs/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#041421">
+<title>Page not found — Richard Mazhindu</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="/resources/js/theme.js"></script>
+<script src="/resources/js/site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/resources/css/site.css">
+</head>
+
+<body class="bg-paper dark:bg-ink text-chaos dark:text-cloud antialiased overflow-x-hidden">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-sun focus:text-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium">Skip to content</a>
+
+<!-- ═══ NAV ═══ -->
+<header class="sticky top-0 z-50 bg-paper/85 dark:bg-ink/85 backdrop-blur-md">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6" aria-label="Main navigation">
+    <a href="/index.html" class="group flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+      <span class="flex h-5 w-5 overflow-hidden rounded-[5px] transition-transform duration-500 group-hover:rotate-90" aria-hidden="true">
+        <span class="flex-1 bg-violet"></span><span class="flex-1 bg-petal"></span><span class="flex-1 bg-sun"></span>
+      </span>
+      Richard Mazhindu
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+      <li><a href="/projects.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Work</a></li>
+      <li><a href="/case-study.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Case study</a></li>
+      <li><a href="/blog.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Blog</a></li>
+      <li><a href="/pricing.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Pricing</a></li>
+      <li><a href="/index.html#about" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">About</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10 hover:bg-mist dark:hover:bg-white/5 transition-colors" :aria-label="dark?'Switch to light mode':'Switch to dark mode'">
+        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg x-show="dark" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+      <a href="/pricing.html#contact" class="hidden sm:inline-flex items-center bg-sun text-ink text-sm font-medium px-5 py-2 rounded-full hover:bg-[#BFE0DA] hover:-translate-y-0.5 transition">Hire me</a>
+      <button @click="mm=!mm" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak x-transition.opacity class="md:hidden border-t border-line dark:border-white/10 bg-paper dark:bg-ink">
+    <ul class="max-w-7xl mx-auto px-5 py-4 grid grid-cols-2 gap-3 text-base" role="list">
+      <li><a href="/projects.html" class="block py-1">Work</a></li>
+      <li><a href="/case-study.html" class="block py-1">Case study</a></li>
+      <li><a href="/blog.html" class="block py-1">Blog</a></li>
+      <li><a href="/pricing.html" class="block py-1">Pricing</a></li>
+      <li><a href="/index.html#about" class="block py-1">About</a></li>
+      <li><a href="/pricing.html#contact" class="block py-1 font-medium">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" x-data="notFound()">
+  <section class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 md:pt-16 pb-16 md:pb-24 overflow-hidden">
+
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <p class="fade-in inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted dark:text-muted-dark">
+          <span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inset-0 rounded-full bg-lilac animate-ping opacity-60"></span><span class="relative h-2 w-2 rounded-full bg-lilac"></span></span>
+          Error 404 · page not found
+        </p>
+        <h1 class="fade-in mt-5 font-display font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.6rem,6.5vw,5.25rem)]" style="animation-delay:.08s">This page doesn't&nbsp;exist.</h1>
+
+        <p class="fade-in mt-6 text-lg md:text-xl text-muted dark:text-muted-dark leading-relaxed max-w-xl" style="animation-delay:.16s">
+          <template x-if="path"><span>Nothing lives at <code class="font-mono text-[0.85em] px-2 py-0.5 rounded-md bg-mist dark:bg-white/10 text-chaos dark:text-cloud break-all" x-text="path"></code>. </span></template>
+          The link may be old or mistyped. Here's where most people are headed.
+        </p>
+
+        <template x-if="guess">
+          <a :href="guess.href" class="fade-in group mt-7 inline-flex items-center gap-3 rounded-full bg-sun text-ink pl-5 pr-2 py-2 font-medium hover:bg-[#BFE0DA] hover:-translate-y-0.5 transition" style="animation-delay:.24s">
+            <span>Did you mean <strong class="font-bold" x-text="guess.title"></strong>?</span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-sun transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+          </a>
+        </template>
+      </div>
+
+      <!-- 404 in the palette stripes, like the logo -->
+      <div class="lg:col-span-5 order-1 lg:order-2 select-none" aria-hidden="true">
+        <p class="nf-digits font-display font-bold leading-[0.8] tracking-[-0.06em] text-[clamp(6rem,22vw,17rem)]">404</p>
+        <div class="mt-4 flex h-2 max-w-[17rem] overflow-hidden rounded-full">
+          <span class="flex-1 bg-night"></span><span class="flex-1 bg-violet"></span><span class="flex-1 bg-jaca"></span><span class="flex-1 bg-petal"></span><span class="flex-1 bg-lilac"></span><span class="flex-1 bg-mist"></span><span class="flex-1 bg-sun"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Where to go instead: one swatch per card -->
+    <ul class="mt-12 md:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" role="list">
+      <template x-for="(d, i) in places" :key="d.href">
+        <li class="nf-card" :style="'animation-delay:' + (0.3 + i * 0.08) + 's'">
+          <a :href="d.href" class="group flex h-full min-h-[8.5rem] sm:min-h-[11rem] flex-col justify-between gap-6 rounded-3xl p-5 sm:p-6 transition hover:-translate-y-1 hover:shadow-xl" :class="d.cls">
+            <div class="flex items-start justify-between gap-4">
+              <span class="text-xs font-medium uppercase tracking-[0.16em] opacity-70" x-text="d.tag"></span>
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current/30 transition-transform group-hover:translate-x-1 group-hover:-rotate-45" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <p class="font-display font-bold text-xl sm:text-2xl tracking-tight" x-text="d.title"></p>
+              <p class="mt-1.5 text-sm leading-relaxed opacity-80" x-text="d.blurb"></p>
+            </div>
+          </a>
+        </li>
+      </template>
+    </ul>
+
+    <p class="mt-10 text-muted dark:text-muted-dark">Still can't find it?
+      <a data-wa="Hi Richard, I was looking for something on your site and couldn't find it." data-wa-fallback href="mailto:dev@azhyre.co.za" class="underline underline-offset-4 hover:text-violet dark:hover:text-sun">Message me on WhatsApp</a>
+      or go <a href="#" @click.prevent="history.length > 1 ? history.back() : (location.href = '/')" class="underline underline-offset-4 hover:text-violet dark:hover:text-sun">back to the last page</a>.
+    </p>
+  </section>
+
+  <style>
+    .nf-digits {
+      /* light mode: the deep half of the palette, repeated so the slide loops seamlessly */
+      background: repeating-linear-gradient(90deg,#041421 0 12.5%,#052530 0 25%,#1F4B53 0 37.5%,#4C7275 0 50%) 0 0/200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: nf-slide 14s linear infinite;
+    }
+    /* dark mode: the light half, so every stripe stays visible on the dark page */
+    .dark .nf-digits { background-image: repeating-linear-gradient(90deg,#4C7275 0 12.5%,#86B9B0 0 25%,#A9D3CB 0 37.5%,#DDE6E4 0 50%); }
+    @keyframes nf-slide { to { background-position: -100% 0; } }
+    .nf-card { opacity: 0; transform: translateY(14px); animation: nf-up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes nf-up { to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .nf-digits { animation: none; } .nf-card { opacity: 1; transform: none; animation: none; } }
+  </style>
+  <script>
+    function notFound() {
+      const pages = [
+        { href: '/', title: 'Home', words: ['home', 'index', 'about', 'me'] },
+        { href: '/projects.html', title: 'My work', words: ['projects', 'project', 'work', 'portfolio', 'pearl', 'candy', 'serenq', 'blush', 'soma', 'paws'] },
+        { href: '/pricing.html', title: 'Pricing', words: ['pricing', 'price', 'prices', 'cost', 'quote', 'packages', 'plans', 'pay', 'payment'] },
+        { href: '/pricing.html#book', title: 'Book a call', words: ['book', 'booking', 'call', 'calendly', 'meet', 'meeting', 'contact', 'hire'] },
+        { href: '/case-study.html', title: 'CurShip case study', words: ['case', 'study', 'casestudy', 'curship', 'shipping', 'app'] },
+        { href: '/blog.html', title: 'the Blog', words: ['blog', 'posts', 'post', 'articles', 'news'] },
+        { href: '/terms.html', title: 'Terms & refunds', words: ['terms', 'refund', 'refunds', 'policy', 'privacy', 'legal'] },
+      ];
+      const dist = (a, b) => {
+        const m = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= b.length; j++) m[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+          m[i][j] = Math.min(m[i-1][j] + 1, m[i][j-1] + 1, m[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+        return m[a.length][b.length];
+      };
+      const raw = decodeURIComponent(location.pathname || '/');
+      const path = raw === '/' || raw.endsWith('/404.html') ? '' : raw;
+      let guess = null;
+      if (path) {
+        const parts = path.toLowerCase().replace(/\.html?$/, '').split(/[^a-z]+/).filter(w => w.length > 1);
+        let best = 3;
+        for (const p of pages) for (const w of p.words) for (const part of parts) {
+          const d = part === w ? 0 : (w.length > 3 && (part.startsWith(w) || w.startsWith(part)) ? 1 : dist(part, w));
+          const limit = w.length <= 4 ? 1 : 2;
+          if (d <= limit && d < best) { best = d; guess = p; }
+        }
+      }
+      return {
+        path, guess,
+        places: [
+          { href: '/', tag: 'Start here', title: 'Home', blurb: 'Who I am, what I build and what clients say.', cls: 'bg-night text-white ring-1 ring-white/10' },
+          { href: '/projects.html', tag: '12 projects', title: 'My work', blurb: 'Shopify stores, websites and web apps.', cls: 'bg-jaca text-white' },
+          { href: '/pricing.html', tag: 'From R650', title: 'Pricing', blurb: 'Fixed prices for sites, stores and apps.', cls: 'bg-lilac text-ink' },
+          { href: '/pricing.html#book', tag: '30 min, free', title: 'Book a call', blurb: 'Pick a time that suits you on Calendly.', cls: 'bg-sun text-ink' },
+        ],
+      };
+    }
+  </script>
+</main>
+
+<footer class="max-w-7xl mx-auto px-5 sm:px-8 pb-10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted dark:text-muted-dark">
+  <p>© <span id="yr"></span> Richard Mazhindu · <a href="/pricing.html" class="underline underline-offset-2">Pricing</a> · <a href="/terms.html" class="underline underline-offset-2">Terms &amp; refunds</a></p>
+  <p>Developed by <a href="https://github.com/Lyrixcs-Miles/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Lyrixcs Miles</a>, distributed by <a href="https://azhyre.co.za/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">AZHYRE</a></p>
+</footer>
+
+</body>
+</html>
