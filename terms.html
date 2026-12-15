@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" x-data="page()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Terms of service, payment and refund policy for one-page sites, websites, Shopify stores, web apps and care plans by Richard Mazhindu (AZHYRE).">
+<meta name="author" content="Anotidaishe (Richard) Mazhindu">
+<meta property="og:title" content="Terms &amp; refund policy — Richard Mazhindu">
+<meta property="og:description" content="How payments, deposits, changes, cancellations and refunds work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.azhyre.co.za/terms.html">
+<title>Terms &amp; refund policy — Richard Mazhindu</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="./resources/js/theme.js"></script>
+<script src="./resources/js/site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./resources/css/site.css">
+</head>
+
+<body class="bg-paper dark:bg-ink text-chaos dark:text-cloud antialiased overflow-x-hidden">
+
+<!-- ═══ NAV ═══ -->
+<header class="sticky top-0 z-50 bg-paper/85 dark:bg-ink/85 backdrop-blur-md">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6" aria-label="Main navigation">
+    <a href="index.html" class="group flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+      <span class="flex h-5 w-5 overflow-hidden rounded-[5px] transition-transform duration-500 group-hover:rotate-90" aria-hidden="true">
+        <span class="flex-1 bg-violet"></span><span class="flex-1 bg-petal"></span><span class="flex-1 bg-sun"></span>
+      </span>
+      Richard Mazhindu
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+      <li><a href="projects.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Work</a></li>
+      <li><a href="case-study.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Case study</a></li>
+      <li><a href="blog.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Blog</a></li>
+      <li><a href="pricing.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Pricing</a></li>
+      <li><a href="index.html#about" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">About</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10 hover:bg-mist dark:hover:bg-white/5 transition-colors" :aria-label="dark?'Switch to light mode':'Switch to dark mode'">
+        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg x-show="dark" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+      <a href="pricing.html#contact" class="hidden sm:inline-flex items-center bg-sun text-ink text-sm font-medium px-5 py-2 rounded-full hover:bg-[#BFE0DA] hover:-translate-y-0.5 transition">Hire me</a>
+      <button @click="mm=!mm" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak x-transition.opacity class="md:hidden border-t border-line dark:border-white/10 bg-paper dark:bg-ink">
+    <ul class="max-w-7xl mx-auto px-5 py-4 grid grid-cols-2 gap-3 text-base" role="list">
+      <li><a href="projects.html" class="block py-1">Work</a></li>
+      <li><a href="case-study.html" class="block py-1">Case study</a></li>
+      <li><a href="blog.html" class="block py-1">Blog</a></li>
+      <li><a href="pricing.html" class="block py-1">Pricing</a></li>
+      <li><a href="index.html#about" class="block py-1">About</a></li>
+      <li><a href="pricing.html#contact" class="block py-1 font-medium">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<article>
+  <header class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 md:pt-16">
+    <a href="pricing.html" class="nl text-sm text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Back to pricing</a>
+    <h1 class="fade-in mt-8 font-display font-bold tracking-[-0.03em] leading-[1.0] text-[clamp(2.4rem,5.5vw,4.5rem)]">Terms &amp; refund policy</h1>
+    <p class="fade-in mt-6 text-xl text-muted dark:text-muted-dark leading-relaxed" style="animation-delay:.15s">How payments, deposits, changes, cancellations and refunds work. Plain English, no small print.</p>
+    <p class="mt-6 pb-6 border-b border-line dark:border-white/10 text-sm text-muted dark:text-muted-dark">Last updated <time datetime="2026-12-15">15 December 2026</time></p>
+  </header>
+
+  <div class="max-w-3xl mx-auto px-5 sm:px-8 pt-10 md:pt-14 prose-j">
+    <h2>Who you're working with</h2>
+    <p>
+      These terms cover work done by Anotidaishe (Richard) Mazhindu, a web developer in Pretoria, South Africa, trading as AZHYRE.
+      You can reach me at <a href="mailto:dev@azhyre.co.za">dev@azhyre.co.za</a>.
+      By paying a deposit or a subscription, you agree to these terms.
+    </p>
+
+    <h2>Quotes and scope</h2>
+    <ul>
+      <li>Before any payment, you get a written scope by email or WhatsApp: what's included, the price and the expected dates.</li>
+      <li>Package prices are on the <a href="pricing.html">pricing page</a>. Custom work is priced in its own quote, which is valid for 30 days.</li>
+      <li>Work that isn't in the agreed scope is quoted separately before I do it.</li>
+    </ul>
+
+    <h2>Payments</h2>
+    <ul>
+      <li>Prices are in South African rand (ZAR) for clients in South Africa, and in US dollars (USD) for clients in the United States. Your quote states the currency. If your card is in another currency, your bank may add conversion or foreign transaction fees.</li>
+      <li>Payments are processed by <a href="https://paystack.com/za" target="_blank" rel="noopener noreferrer">Paystack</a>. I never see or store your card details.</li>
+      <li><strong>One-page sites:</strong> paid in full upfront, once you have approved the quote.</li>
+      <li><strong>Starter website and Shopify store:</strong> a 50% deposit books your slot. The other 50% is due when you approve the finished work, before it goes live.</li>
+      <li><strong>Custom web apps:</strong> paid in milestones set out in the quote, each invoiced through Paystack.</li>
+      <li><strong>Care plan:</strong> billed monthly in advance through a Paystack subscription, starting on the day you subscribe.</li>
+      <li>Third-party costs are not included and are paid by you, to accounts in your name: your Shopify plan, domain, hosting, and any paid themes, apps or fonts.</li>
+    </ul>
+
+    <h2>Timelines</h2>
+    <p>
+      Delivery times run from the day I have both your deposit and your content: text, logo, photos and product details.
+      If content or feedback arrives late, the launch date moves by the same amount. If I'm going to miss a date, I'll tell you before it happens.
+    </p>
+
+    <h2>Changes and revisions</h2>
+    <ul>
+      <li>Packages include two rounds of changes before launch. Further changes are charged at R350 (or US$60) an hour, and I'll tell you the estimate first. One-page sites include one round of changes.</li>
+      <li>Small fixes reported within 14 days of launch are free. For custom web apps, bug fixes are covered for 30 days after launch.</li>
+    </ul>
+
+    <h2>Cancellations and refunds</h2>
+    <ul>
+      <li><strong>Before work starts:</strong> cancel and your deposit, or your upfront payment for a one-page site, is refunded in full.</li>
+      <li><strong>After work starts:</strong> the deposit is not refundable, because it pays for the work already done. You keep everything completed up to that point.</li>
+      <li><strong>If I can't deliver</strong> what was agreed, for reasons on my side, you get a refund for the work not delivered.</li>
+      <li><strong>Final payment:</strong> once you have approved the work and paid the balance, the project is complete and the balance isn't refundable. Problems with what was delivered are fixed under the free-fixes period above.</li>
+      <li><strong>Care plan:</strong> cancel any time and you won't be billed again. Months already paid for aren't refunded, and the plan stays active until the end of the month you paid for.</li>
+      <li>Approved refunds are paid back through Paystack to the original payment method, usually within 7–10 working days.</li>
+    </ul>
+    <p>To cancel or ask for a refund, email <a href="mailto:dev@azhyre.co.za">dev@azhyre.co.za</a> with your name and payment reference.</p>
+
+    <h2>Ownership</h2>
+    <ul>
+      <li>Once the project is paid in full, the website or store and its content belong to you.</li>
+      <li>Your domain, Shopify account and hosting stay in your name, and you get full access at launch.</li>
+      <li>I may show the finished work in my portfolio. Tell me if you'd prefer I didn't.</li>
+    </ul>
+
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>You confirm that you have the right to use the content, logos, photos and products you send me.</li>
+      <li>You're responsible for what your business sells and for following the laws that apply to it.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <p>
+      I build and test carefully, but I can't guarantee search rankings or sales, or be held responsible for outages and changes at third-party services such as Shopify, Paystack, hosting companies or domain registrars.
+    </p>
+
+    <h2>Privacy</h2>
+    <p>
+      I only use the details you send me to do your project and contact you about it, and I don't sell or share them, in line with South Africa's Protection of Personal Information Act (POPIA).
+      Payment details are handled by Paystack under its own privacy policy.
+    </p>
+
+    <h2>Changes to these terms</h2>
+    <p>
+      I may update these terms from time to time. The version that applies to your project is the one on this page on the day you paid your deposit or subscribed.
+    </p>
+  </div>
+</article>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="max-w-3xl mx-auto px-5 sm:px-8 pt-16 md:pt-20 pb-10">
+  <div class="rounded-[24px] bg-mist text-night dark:bg-white/[.04] dark:text-cloud dark:ring-1 dark:ring-white/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+    <p class="font-display font-bold text-xl leading-snug">Questions about these terms?</p>
+    <div class="flex flex-wrap gap-3">
+      <a data-wa="Hi Richard, I have a question about your terms." data-wa-fallback href="mailto:dev@azhyre.co.za" class="inline-flex items-center bg-violet text-white dark:bg-sun dark:text-ink text-sm font-medium px-5 py-2.5 rounded-full hover:-translate-y-0.5 transition">Ask me</a>
+      <a href="pricing.html" class="inline-flex items-center border border-line-strong dark:border-white/15 text-sm font-medium px-5 py-2.5 rounded-full hover:border-jaca dark:hover:border-lilac hover:-translate-y-0.5 transition">See pricing</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-5 sm:px-8 pb-10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted dark:text-muted-dark">
+  <p>© <span id="yr"></span> Richard Mazhindu · <a href="pricing.html" class="underline underline-offset-2">Pricing</a> · <a href="terms.html" class="underline underline-offset-2">Terms &amp; refunds</a></p>
+  <p>Developed by <a href="https://github.com/Lyrixcs-Miles/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Lyrixcs Miles</a>, distributed by <a href="https://azhyre.co.za/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">AZHYRE</a></p>
+</footer>
+
+</body>
+</html>

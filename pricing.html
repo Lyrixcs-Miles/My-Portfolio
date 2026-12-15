@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" x-data="pricing()" :class="{'dark':dark}" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prices for one-page sites, websites, Shopify stores, custom web apps and monthly care plans by Richard Mazhindu, web developer in Pretoria. Prices in rand and US dollars. Pay securely with Paystack.">
+<meta name="author" content="Anotidaishe (Richard) Mazhindu">
+<meta property="og:title" content="Pricing — Richard Mazhindu">
+<meta property="og:description" content="One-page sites from R650 ($200 in the US), websites, Shopify stores and custom web apps. Pay securely with Paystack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.azhyre.co.za/pricing.html">
+<title>Pricing — Richard Mazhindu</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="./resources/js/theme.js"></script>
+<script src="./resources/js/site.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./resources/css/site.css">
+<style>
+.faq summary{list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq-plus{transition:transform .3s ease}
+.faq[open] .faq-plus{transform:rotate(45deg)}
+.step-num{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.group:hover .step-num{transform:rotate(-6deg) scale(1.06)}
+</style>
+</head>
+
+<body class="bg-paper dark:bg-ink text-chaos dark:text-cloud antialiased overflow-x-hidden">
+
+<!-- ═══ NAV ═══ -->
+<header class="sticky top-0 z-50 bg-paper/85 dark:bg-ink/85 backdrop-blur-md">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6" aria-label="Main navigation">
+    <a href="index.html" class="group flex items-center gap-2.5 font-display font-bold text-lg tracking-tight">
+      <span class="flex h-5 w-5 overflow-hidden rounded-[5px] transition-transform duration-500 group-hover:rotate-90" aria-hidden="true">
+        <span class="flex-1 bg-violet"></span><span class="flex-1 bg-petal"></span><span class="flex-1 bg-sun"></span>
+      </span>
+      Richard Mazhindu
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+      <li><a href="projects.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Work</a></li>
+      <li><a href="case-study.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Case study</a></li>
+      <li><a href="blog.html" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">Blog</a></li>
+      <li><a href="pricing.html" class="nl text-chaos dark:text-white font-medium" aria-current="page">Pricing</a></li>
+      <li><a href="index.html#about" class="nl text-muted dark:text-muted-dark hover:text-violet dark:hover:text-sun transition-colors">About</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button @click="dark=!dark" class="w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10 hover:bg-mist dark:hover:bg-white/5 transition-colors" :aria-label="dark?'Switch to light mode':'Switch to dark mode'">
+        <svg x-show="!dark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg x-show="dark" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      </button>
+      <a href="#contact" class="hidden sm:inline-flex items-center bg-sun text-ink text-sm font-medium px-5 py-2 rounded-full hover:bg-[#BFE0DA] hover:-translate-y-0.5 transition">Hire me</a>
+      <button @click="mm=!mm" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-line dark:border-white/10" :aria-expanded="mm" aria-label="Menu">
+        <svg x-show="!mm" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg x-show="mm" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div x-show="mm" x-cloak x-transition.opacity class="md:hidden border-t border-line dark:border-white/10 bg-paper dark:bg-ink">
+    <ul class="max-w-7xl mx-auto px-5 py-4 grid grid-cols-2 gap-3 text-base" role="list">
+      <li><a href="projects.html" class="block py-1">Work</a></li>
+      <li><a href="case-study.html" class="block py-1">Case study</a></li>
+      <li><a href="blog.html" class="block py-1">Blog</a></li>
+      <li><a href="pricing.html" class="block py-1 font-medium text-violet dark:text-sun">Pricing</a></li>
+      <li><a href="index.html#about" class="block py-1">About</a></li>
+      <li><a href="#contact" @click="mm=false" class="block py-1 font-medium">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ INTRO ═══ -->
+<section class="max-w-7xl mx-auto px-5 sm:px-8 pt-12 md:pt-20 pb-10 md:pb-14">
+  <h1 class="font-display font-bold tracking-[-0.035em] leading-[0.92] text-[clamp(2.75rem,7.5vw,6.5rem)]">
+    <span class="line"><span style="animation-delay:.05s">Clear prices,</span></span>
+    <span class="line"><span style="animation-delay:.17s"><span class="stroke-text">no</span> surprises.</span></span>
+  </h1>
+  <div class="fade-in mt-8 grid lg:grid-cols-12 gap-8 items-end" style="animation-delay:.35s">
+    <p class="lg:col-span-7 text-lg text-muted dark:text-muted-dark leading-relaxed">
+      Fixed prices for the work I do most, and a written quote for custom builds. A 50% deposit books your slot, and the balance is due when your site is ready to go live. All payments go through Paystack.
+    </p>
+    <div class="lg:col-span-5 lg:justify-self-end">
+      <p id="region-label" class="text-sm text-muted dark:text-muted-dark mb-2 lg:text-right">Currency</p>
+      <div class="inline-flex p-1 rounded-full bg-white dark:bg-white/[.04] ring-1 ring-line dark:ring-white/10" role="group" aria-labelledby="region-label">
+        <template x-for="r in regions" :key="r.id">
+          <button type="button" @click="setCur(r.id)" :aria-pressed="cur === r.id"
+            class="inline-flex items-center justify-center gap-1.5 text-sm font-medium px-5 py-2.5 sm:py-2 rounded-full transition-colors"
+            :class="cur === r.id ? 'bg-violet text-white dark:bg-sun dark:text-ink' : 'hover:text-violet dark:hover:text-sun'">
+            <span class="opacity-70" x-text="r.symbol"></span>
+            <span class="tabular-nums" x-text="r.code"></span>
+          </button>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section id="packages" class="max-w-7xl mx-auto px-5 sm:px-8" aria-label="Packages">
+  <!-- one-page site: the small job, as a wide card above the packages -->
+  <article class="fade-in mb-5 rounded-[26px] p-6 sm:p-7 bg-mist text-night dark:bg-white/[.06] dark:text-cloud ring-1 ring-line dark:ring-white/10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center" style="animation-delay:.4s">
+    <div class="lg:col-span-4">
+      <div class="flex gap-1.5" aria-hidden="true">
+        <template x-for="c in onepage.chips" :key="c"><span class="w-5 h-5 rounded-md ring-1 ring-black/5 dark:ring-white/15" :class="c"></span></template>
+      </div>
+      <h2 class="mt-4 font-display font-bold text-2xl" x-text="onepage.name"></h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted dark:text-muted-dark" x-text="onepage.for"></p>
+    </div>
+    <ul class="lg:col-span-4 grid sm:grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-2.5 text-sm leading-snug" role="list">
+      <template x-for="f in onepage.features" :key="f">
+        <li class="flex gap-3">
+          <svg class="w-4 h-4 mt-0.5 shrink-0 text-jaca dark:text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          <span x-text="f"></span>
+        </li>
+      </template>
+    </ul>
+    <div class="lg:col-span-4 lg:pl-8 lg:border-l border-line-strong dark:border-white/10">
+      <p class="flex items-baseline flex-wrap gap-x-2">
+        <span class="font-display font-bold text-[2.3rem] leading-none tracking-tight tabular-nums" x-text="one.price"></span>
+        <span class="text-sm text-muted dark:text-muted-dark" x-text="one.unit"></span>
+      </p>
+      <p class="mt-2 text-sm text-muted dark:text-muted-dark" x-text="one.terms"></p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <a :href="waHref(one.ask)" :target="SITE.whatsapp ? '_blank' : null" :rel="SITE.whatsapp ? 'noopener noreferrer' : null"
+          class="inline-flex items-center justify-center bg-violet text-white dark:bg-sun dark:text-ink text-sm font-medium px-5 py-3 rounded-full hover:-translate-y-0.5 transition">Get my price</a>
+        <template x-if="payLink(onepage)">
+          <a :href="payLink(onepage)" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 border border-line-strong dark:border-white/15 hover:border-jaca dark:hover:border-lilac text-sm font-medium px-5 py-3 rounded-full hover:-translate-y-0.5 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke-width="2"/><path stroke-width="2" d="M8 10V7a4 4 0 018 0v3"/></svg>
+            Pay my quote
+          </a>
+        </template>
+      </div>
+    </div>
+  </article>
+
+  <!-- phones: tabs that follow the swipeable row below -->
+  <div class="md:hidden mb-1">
+    <div class="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Packages">
+      <template x-for="(p, i) in list" :key="'tab' + p.id">
+        <button type="button" role="tab" :aria-selected="slide === i" @click="goTo(i)"
+          class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors"
+          :class="slide === i ? 'bg-violet text-white border-violet dark:bg-sun dark:text-ink dark:border-sun' : 'border-line-strong dark:border-white/15'"
+          x-text="p.short"></button>
+      </template>
+    </div>
+  </div>
+
+  <div x-ref="rail" @scroll.passive="onRail()"
+    class="flex md:grid md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0 pt-5 pb-3 md:pt-0 md:pb-0 scroll-px-5 sm:scroll-px-8">
+    <template x-for="(p, i) in list" :key="p.id">
+      <article class="fade-in relative shrink-0 w-[86%] sm:w-[62%] md:w-auto snap-start md:h-full flex flex-col rounded-[26px] p-6 sm:p-7 transition duration-300 md:hover:-translate-y-1"
+        :style="`animation-delay:${0.45 + i * 0.08}s`"
+        :class="p.featured
+          ? 'on-dark bg-night dark:bg-violet text-cloud ring-1 ring-violet dark:ring-lilac/40 shadow-[0_30px_60px_-30px_rgba(4,20,33,.7)]'
+          : 'bg-white dark:bg-white/[.04] ring-1 ring-line dark:ring-white/10 hover:shadow-[0_30px_60px_-30px_rgba(4,20,33,.55)]'">
+        <template x-if="p.featured">
+          <span class="absolute -top-3 right-6 rounded-full bg-sun text-ink text-xs font-medium px-3 py-1 shadow">Most booked</span>
+        </template>
+
+        <div class="flex gap-1.5" aria-hidden="true">
+          <template x-for="c in p.chips" :key="c"><span class="w-5 h-5 rounded-md ring-1" :class="[c, p.featured ? 'ring-white/25' : 'ring-black/5 dark:ring-white/15']"></span></template>
+        </div>
+        <h2 class="mt-5 font-display font-bold text-2xl" x-text="p.name"></h2>
+        <p class="mt-2 text-sm leading-relaxed" :class="p.featured ? 'text-lilac' : 'text-muted dark:text-muted-dark'" x-text="p.for"></p>
+
+        <p class="mt-6 flex items-baseline gap-2">
+          <span class="font-display font-bold text-[2.6rem] leading-none tracking-tight tabular-nums" x-text="p.price"></span>
+          <span class="text-sm" :class="p.featured ? 'text-lilac' : 'text-muted dark:text-muted-dark'" x-text="p.unit"></span>
+        </p>
+        <p class="mt-2 text-sm" :class="p.featured ? 'text-lilac' : 'text-muted dark:text-muted-dark'" x-text="p.terms"></p>
+
+        <ul class="mt-6 pt-6 border-t space-y-3 text-sm leading-snug" :class="p.featured ? 'border-violet' : 'border-line dark:border-white/10'" role="list">
+          <template x-for="f in p.features" :key="f">
+            <li class="flex gap-3">
+              <svg class="w-4 h-4 mt-0.5 shrink-0" :class="p.featured ? 'text-sun' : 'text-jaca dark:text-lilac'" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <span x-text="f"></span>
+            </li>
+          </template>
+        </ul>
+
+        <div class="mt-auto pt-8 flex flex-col gap-2.5">
+          <template x-if="payLink(p)">
+            <a :href="payLink(p)" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-sun text-ink text-sm font-medium px-5 py-3 rounded-full hover:bg-[#BFE0DA] hover:-translate-y-0.5 transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" stroke-width="2"/><path stroke-width="2" d="M8 10V7a4 4 0 018 0v3"/></svg>
+              <span x-text="p.payLabel"></span>
+            </a>
+          </template>
+          <a :href="waHref(p.ask)" :target="SITE.whatsapp ? '_blank' : null" :rel="SITE.whatsapp ? 'noopener noreferrer' : null"
+            class="inline-flex items-center justify-center text-sm font-medium px-5 py-3 rounded-full transition hover:-translate-y-0.5"
+            :class="payLink(p)
+              ? (p.featured ? 'border border-jaca hover:border-sun' : 'border border-line-strong dark:border-white/15 hover:border-jaca dark:hover:border-lilac')
+              : 'bg-sun text-ink hover:bg-[#BFE0DA]'"
+            x-text="p.askLabel"></a>
+        </div>
+      </article>
+    </template>
+  </div>
+
+  <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-sm text-muted dark:text-muted-dark">
+    <p class="max-w-3xl leading-relaxed">
+      Not included: your Shopify plan, domain, hosting, and any paid themes or apps. They're billed to accounts in your name, so the store or site is fully yours.
+      <span x-show="cur === 'usd'" x-cloak>US prices are in US dollars; your bank may add a foreign transaction fee.</span>
+    </p>
+    <p class="flex items-center gap-2 shrink-0">
+      <svg class="w-4 h-4 text-jaca dark:text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"/></svg>
+      Secure payments by Paystack
+    </p>
+  </div>
+</section>
+
+<!-- ═══ ADD-ONS ═══ -->
+<section id="add-ons" class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-32">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="font-display font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.25rem,5vw,4rem)]">Add-ons</h2>
+      <p class="mt-5 text-muted dark:text-muted-dark leading-relaxed max-w-sm">Add these to any package. They go on the same quote and the same deposit.</p>
+    </div>
+    <dl class="lg:col-span-8 border-t-2 border-violet dark:border-lilac">
+      <template x-for="a in addons" :key="a.name">
+        <div class="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 py-5 border-b border-line dark:border-white/10">
+          <dt class="font-display font-bold text-lg sm:text-xl transition-transform duration-300 group-hover:translate-x-1.5" x-text="a.name"></dt>
+          <dd class="font-display font-bold text-lg sm:text-xl tabular-nums text-right" x-text="a[cur]"></dd>
+          <dd class="col-span-2 text-sm text-muted dark:text-muted-dark" x-text="a.note"></dd>
+        </div>
+      </template>
+    </dl>
+  </div>
+</section>
+
+<!-- ═══ HOW I WORK ═══ -->
+<section id="process" class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-32">
+  <h2 class="font-display font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.25rem,5vw,4rem)] max-w-3xl">How a project runs</h2>
+  <ol class="mt-8 sm:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5" role="list">
+    <template x-for="(s, i) in steps" :key="s.title">
+      <li class="group rounded-[24px] p-5 sm:p-6 h-full" :class="s.bg">
+        <div class="flex items-center gap-4 sm:block">
+          <span class="step-num shrink-0 inline-flex w-10 h-10 sm:w-11 sm:h-11 items-center justify-center rounded-xl font-display font-bold text-lg" :class="s.num" x-text="i + 1"></span>
+          <h3 class="sm:mt-6 font-display font-bold text-xl sm:text-2xl" x-text="s.title"></h3>
+        </div>
+        <p class="mt-3 sm:mt-2 leading-relaxed opacity-85" x-text="s.text"></p>
+      </li>
+    </template>
+  </ol>
+</section>
+
+<!-- ═══ BOOK A CALL ═══ -->
+<section id="book" data-book-section hidden class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-32">
+  <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+    <div class="lg:col-span-6">
+      <h2 class="font-display font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.25rem,5vw,4rem)]">Book a free call</h2>
+      <p class="mt-5 text-muted dark:text-muted-dark leading-relaxed max-w-lg">
+        30 minutes to talk through your project. It's free, there's no obligation, and the calendar shows times in your own time zone.
+      </p>
+    </div>
+    <div class="lg:col-span-6">
+      <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm" role="list">
+        <template x-for="item in ['What you sell or want to build', 'The pages and features you need', 'Your timeline and budget', 'Which package fits, or a quote']" :key="item">
+          <li class="flex gap-3">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-jaca dark:text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <span x-text="item"></span>
+          </li>
+        </template>
+      </ul>
+    </div>
+  </div>
+  <div class="mt-8 md:mt-10 relative rounded-[26px] overflow-hidden ring-1 ring-line dark:ring-white/10 bg-white shadow-[0_30px_60px_-30px_rgba(4,20,33,.45)]">
+    <p class="absolute inset-0 flex items-center justify-center text-sm text-muted" aria-hidden="true">Loading the calendar…</p>
+    <div data-calendly class="relative w-full h-[820px] lg:h-[700px]" style="min-width:300px"></div>
+  </div>
+  <p class="mt-4 text-sm text-muted dark:text-muted-dark">
+    Calendar not showing? <a data-book-direct hidden class="underline underline-offset-4 decoration-jaca dark:decoration-lilac hover:decoration-2">Open it on Calendly</a>
+  </p>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-32">
+  <div class="grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-4">
+      <h2 class="font-display font-bold tracking-[-0.03em] leading-[0.95] text-[clamp(2.25rem,5vw,4rem)]">Questions</h2>
+      <p class="mt-5 text-muted dark:text-muted-dark leading-relaxed max-w-sm">
+        Anything else? <a data-wa="Hi Richard, I have a question about your pricing." data-wa-fallback href="mailto:dev@azhyre.co.za" class="underline underline-offset-4 decoration-jaca dark:decoration-lilac hover:decoration-2">Just ask me</a>.
+        The full details are in the <a href="terms.html" class="underline underline-offset-4 decoration-jaca dark:decoration-lilac hover:decoration-2">terms and refund policy</a>.
+      </p>
+    </div>
+    <div class="lg:col-span-8 border-t-2 border-violet dark:border-lilac">
+      <template x-for="q in faqs" :key="q.q">
+        <details class="faq group border-b border-line dark:border-white/10">
+          <summary class="flex items-center justify-between gap-6 py-5">
+            <span class="font-display font-bold text-lg sm:text-xl transition-transform duration-300 group-hover:translate-x-1.5" x-text="q.q"></span>
+            <span class="faq-plus shrink-0 w-8 h-8 rounded-full border border-line-strong dark:border-white/15 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-width="2.5" d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <p class="pb-6 pr-12 text-muted dark:text-muted-dark leading-relaxed" x-text="q.a"></p>
+        </details>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 pt-24 md:pt-32 pb-10">
+  <div class="on-dark relative overflow-hidden rounded-[28px] bg-night text-cloud ring-1 ring-violet px-6 sm:px-10 md:px-16 pt-14 md:pt-20 pb-10">
+    <div class="absolute inset-x-0 top-0 flex h-2" aria-hidden="true">
+      <span class="flex-1 bg-night"></span><span class="flex-1 bg-violet"></span><span class="flex-1 bg-jaca"></span><span class="flex-1 bg-petal"></span><span class="flex-1 bg-lilac"></span><span class="flex-1 bg-mist"></span><span class="flex-1 bg-sun"></span>
+    </div>
+    <div class="pointer-events-none absolute -right-16 -bottom-16 hidden md:flex gap-3 rotate-[-14deg] opacity-70" aria-hidden="true">
+      <span class="w-28 h-44 rounded-2xl bg-violet"></span><span class="w-28 h-44 rounded-2xl bg-jaca"></span><span class="w-28 h-44 rounded-2xl bg-petal"></span>
+    </div>
+    <h2 class="relative font-display font-bold tracking-[-0.035em] leading-[0.92] text-[clamp(2.5rem,6vw,5rem)]">Not sure which<br>one fits?</h2>
+    <p class="relative mt-6 text-lilac text-lg max-w-xl leading-relaxed">Tell me what you're selling or building and I'll point you to the right package, or send a quote. The first chat is free.</p>
+    <div class="relative mt-10 flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-3 sm:gap-y-4">
+      <a href="mailto:dev@azhyre.co.za" class="font-display font-bold text-[clamp(1.5rem,4vw,2.75rem)] tracking-tight underline underline-offset-[10px] decoration-2 decoration-jaca hover:decoration-sun transition-colors break-all">dev@azhyre.co.za</a>
+      <button type="button" @click="copyEmail()" class="inline-flex items-center gap-2 rounded-full border border-jaca hover:border-sun text-sm font-medium px-4 py-2 transition-colors">
+        <svg x-show="!copied" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke-width="2"/><path stroke-width="2" d="M5 15V6a2 2 0 012-2h8"/></svg>
+        <svg x-show="copied" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        <span x-text="copied ? 'Copied' : 'Copy email'"></span>
+      </button>
+      <a data-wa="Hi Richard, I'm not sure which package fits my project. Can we chat?" hidden class="inline-flex items-center gap-2 rounded-full bg-sun text-ink hover:bg-[#BFE0DA] text-sm font-medium px-4 py-2 transition-colors">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 01-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 01-1.5-5.21c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.95 2.88a9.77 9.77 0 012.88 6.96c0 5.42-4.41 9.83-9.84 9.83zm8.37-18.2A11.75 11.75 0 0012.04 0C5.5 0 .19 5.32.19 11.86c0 2.09.55 4.13 1.59 5.93L.09 24l6.35-1.67a11.84 11.84 0 005.6 1.43h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.47-8.39z"/></svg>
+        WhatsApp me
+      </a>
+      <a data-book hidden class="inline-flex items-center gap-2 rounded-full border border-jaca hover:border-sun text-sm font-medium px-4 py-2 transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M16 3v4M8 3v4M3 10h18"/></svg>
+        Book a free call
+      </a>
+    </div>
+    <div class="relative mt-14 pt-6 border-t border-violet flex flex-wrap gap-x-8 gap-y-3 text-sm text-lilac">
+      <a href="projects.html" class="nl hover:text-sun transition-colors">See my work</a>
+      <a href="terms.html" class="nl hover:text-sun transition-colors">Terms &amp; refunds</a>
+      <a href="https://www.linkedin.com/in/lyrixcsmiles-dev" target="_blank" rel="noopener noreferrer" class="nl hover:text-sun transition-colors">LinkedIn</a>
+      <span class="sm:ml-auto">Pretoria, South Africa</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-5 sm:px-8 pb-10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted dark:text-muted-dark">
+  <p>© <span id="yr"></span> Richard Mazhindu · <a href="pricing.html" class="underline underline-offset-2">Pricing</a> · <a href="terms.html" class="underline underline-offset-2">Terms &amp; refunds</a></p>
+  <p>Developed by <a href="https://github.com/Lyrixcs-Miles/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Lyrixcs Miles</a>, distributed by <a href="https://azhyre.co.za/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">AZHYRE</a></p>
+</footer>
+
+<script>
+function pricing() {
+  // US visitors see dollars by default; everyone else sees rand. ?currency=usd or ?currency=zar
+  // in the link forces one (handy when sending the page to a client), and a visitor's own choice is remembered.
+  const US_TZ = /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Juneau|Sitka|Nome|Yakutat|Metlakatla|Adak|Boise|Detroit|Menominee|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/;
+  function startCurrency() {
+    const q = new URLSearchParams(location.search).get('currency');
+    if (q === 'usd' || q === 'zar') return q;
+    const saved = localStorage.getItem('currency');
+    if (saved === 'usd' || saved === 'zar') return saved;
+    try { return US_TZ.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'usd' : 'zar'; } catch { return 'zar'; }
+  }
+
+  return {
+    ...site(),
+    cur: startCurrency(),
+    regions: [
+      { id: 'zar', symbol: 'R', code: 'ZAR' },
+      { id: 'usd', symbol: '$', code: 'USD' },
+    ],
+
+    // Prices live here, one set per currency. Paystack links live in resources/js/site.js
+    // (SITE.paystack.zar / SITE.paystack.usd), keyed by the same id.
+    onepage: {
+      id: 'onepage', name: 'One-page site', chips: ['bg-sun', 'bg-lilac', 'bg-petal'],
+      for: 'For a small business, event or side hustle that needs one good page people can find and share.',
+      features: [
+        'One scrolling page: about, services or menu, gallery and contact',
+        'Looks right on phones, tablets and laptops',
+        'WhatsApp button and social links',
+        '1 round of changes',
+      ],
+      zar: { price: 'R650–R1,500', unit: 'once-off', terms: 'Exact price in your quote, paid upfront · 3–5 days',
+        ask: "Hi Richard, I'd like a one-page site (R650–R1,500). Here's what it's for:" },
+      usd: { price: '$200–$450', unit: 'once-off', terms: 'Exact price in your quote, paid upfront · 3–5 days',
+        ask: "Hi Richard, I'm in the US and I'd like a one-page site ($200–$450). Here's what it's for:" },
+    },
+
+    packages: [
+      {
+        id: 'starter', name: 'Starter website', short: 'Starter', chips: ['bg-violet', 'bg-petal', 'bg-mist'],
+        for: 'For small businesses, creators and freelancers who need a proper home online.',
+        features: [
+          'Up to 5 pages, designed around your brand',
+          'Looks right on phones, tablets and laptops',
+          'WhatsApp button and contact form',
+          'Basic SEO, ready for Google',
+          'Connected to your own domain',
+          '2 rounds of changes',
+        ],
+        askLabel: 'Ask about this package',
+        zar: { price: 'R4,500', unit: 'once-off', terms: 'R2,250 deposit, R2,250 at launch · 1–2 weeks',
+          payLabel: 'Pay R2,250 deposit', ask: "Hi Richard, I'm interested in the Starter website package (R4,500)." },
+        usd: { price: '$900', unit: 'once-off', terms: '$450 deposit, $450 at launch · 1–2 weeks',
+          payLabel: 'Pay $450 deposit', ask: "Hi Richard, I'm in the US and interested in the Starter website package ($900)." },
+      },
+      {
+        id: 'shopify', name: 'Shopify store', short: 'Shopify', featured: true, chips: ['bg-night', 'bg-jaca', 'bg-sun'],
+        for: 'For brands ready to sell online, with a store you can run yourself.',
+        features: [
+          'Theme set up and styled to your brand',
+          'Up to 25 products loaded, with photos and variants',
+          'Payment gateway set up for your country',
+          'Shipping rates, store policies and checkout',
+          'Connected to your own domain',
+          'A 30-minute handover call on running your store',
+          '2 rounds of changes',
+        ],
+        askLabel: 'Ask about this package',
+        zar: { price: 'R8,500', unit: 'once-off', terms: 'R4,250 deposit, R4,250 at launch · 2–3 weeks',
+          payLabel: 'Pay R4,250 deposit', ask: "Hi Richard, I'm interested in the Shopify store package (R8,500)." },
+        usd: { price: '$1,800', unit: 'once-off', terms: '$900 deposit, $900 at launch · 2–3 weeks',
+          payLabel: 'Pay $900 deposit', ask: "Hi Richard, I'm in the US and interested in the Shopify store package ($1,800)." },
+      },
+      {
+        id: 'webapp', name: 'Custom web app', short: 'Web app', chips: ['bg-jaca', 'bg-lilac', 'bg-sun'],
+        for: 'For booking systems, dashboards, Shopify apps and tools built around how you work.',
+        features: [
+          'A written scope and fixed quote before you pay anything',
+          'Built with React, Node.js and Supabase, like CurShip',
+          'Paid in milestones, invoiced through Paystack',
+          'A live preview link and weekly updates',
+          '30 days of bug fixes after launch',
+        ],
+        askLabel: 'Get a quote',
+        zar: { price: 'R25,000', unit: 'starting from', terms: 'Quoted after a free planning chat · 4+ weeks',
+          payLabel: '', ask: "Hi Richard, I'd like a quote for a custom web app. Here's what I have in mind:" },
+        usd: { price: '$6,000', unit: 'starting from', terms: 'Quoted after a free planning call · 4+ weeks',
+          payLabel: '', ask: "Hi Richard, I'm in the US and I'd like a quote for a custom web app. Here's what I have in mind:" },
+      },
+      {
+        id: 'care', name: 'Care plan', short: 'Care plan', chips: ['bg-petal', 'bg-sun', 'bg-mist'],
+        for: 'For keeping your site or store fresh and working after launch.',
+        features: [
+          'Up to 2 hours of changes every month',
+          'Product, content and banner updates',
+          'A monthly check that everything works',
+          'Priority replies on WhatsApp',
+          'For sites I built, or ones I take over',
+        ],
+        askLabel: 'Ask about the care plan',
+        zar: { price: 'R650', unit: 'per month', terms: 'Billed monthly · cancel any time',
+          payLabel: 'Subscribe for R650/month', ask: "Hi Richard, I'm interested in the R650/month care plan for my site." },
+        usd: { price: '$150', unit: 'per month', terms: 'Billed monthly · cancel any time',
+          payLabel: 'Subscribe for $150/month', ask: "Hi Richard, I'm in the US and interested in the $150/month care plan for my site." },
+      },
+    ],
+
+    addons: [
+      { name: 'Extra page', zar: 'R450', usd: '$90', note: 'Each page over the five in the Starter website.' },
+      { name: 'Extra products loaded', zar: 'R20', usd: '$4', note: 'Per product over the 25 in the Shopify store, with photos and variants.' },
+      { name: 'Logo and brand colours', zar: 'R1,200', usd: '$300', note: 'A simple logo, colour palette and fonts to build the site around.' },
+      { name: 'Ad or email campaign design', zar: 'R600', usd: '$120', note: 'Per design, made to match your store or site.' },
+      { name: 'Rush delivery', zar: '+25%', usd: '+25%', note: 'Your project goes to the front of the queue, in about half the usual time.' },
+      { name: 'Changes outside a package', zar: 'R350/hour', usd: '$60/hour', note: 'For one-off fixes when you are not on the care plan.' },
+    ],
+
+    steps: [
+      { title: 'Chat', bg: 'bg-mist text-night', num: 'bg-night text-white',
+        text: 'Tell me about your business on WhatsApp, by email or on a call. It’s free and there’s no obligation.' },
+      { title: 'Plan', bg: 'bg-sun text-ink', num: 'bg-violet text-white',
+        text: 'I send a short written scope: the pages, features, price and dates. Nothing starts until you approve it.' },
+      { title: 'Build', bg: 'bg-jaca text-white', num: 'bg-sun text-ink',
+        text: 'Your 50% deposit books your slot. I build and share a preview link so you can follow along.' },
+      { title: 'Launch', bg: 'bg-night text-cloud ring-1 ring-violet', num: 'bg-lilac text-ink',
+        text: 'You review it, I make your changes, you pay the balance, and we go live.' },
+    ],
+
+    // the selected currency's prices merged into each package
+    get list() { return this.packages.map(p => ({ ...p, ...p[this.cur] })); },
+    get one() { return this.onepage[this.cur]; },
+    payLink(p) { return (SITE.paystack[this.cur] || {})[p.id] || ''; },
+    setCur(c) { this.cur = c; localStorage.setItem('currency', c); },
+
+    // phones: the packages row scrolls sideways; keep the tabs in step with it
+    slide: 0,
+    railStep() { const r = this.$refs.rail, a = r.querySelectorAll('article'); return a.length > 1 ? a[1].offsetLeft - a[0].offsetLeft : r.clientWidth; },
+    onRail() { const r = this.$refs.rail; this.slide = Math.max(0, Math.min(this.list.length - 1, Math.round(r.scrollLeft / this.railStep()))); },
+    goTo(i) { this.$refs.rail.scrollTo({ left: i * this.railStep(), behavior: this.motionOk ? 'smooth' : 'auto' }); this.slide = i; },
+
+    get faqs() {
+      const hourly = this.cur === 'usd' ? '$60' : 'R350';
+      return [
+        { q: 'How do I pay?',
+          a: 'Through Paystack, by card or the other options Paystack offers at checkout. You get a receipt by email. I never see or store your card details.' },
+        { q: 'Why a 50% deposit?',
+          a: 'It books your place in my schedule and covers the start of the work. The other 50% is due once you have approved the finished site, before it goes live. One-page sites are small enough to pay upfront in one go.' },
+        { q: 'How long does it take?',
+          a: 'About 3–5 days for a one-page site, 1–2 weeks for a Starter website and 2–3 weeks for a Shopify store, counted from when I have your content: text, logo, photos and products. Custom web apps get dates in the quote.' },
+        { q: 'Do I own my website or store?',
+          a: 'Yes. Your domain, Shopify account and hosting are in your name, and you get full access at launch. If we stop working together, everything stays with you.' },
+        { q: 'What if I need changes after launch?',
+          a: `Small fixes in the first 14 days after launch are free. After that, the care plan covers regular updates, or I charge ${hourly} an hour for one-off changes.` },
+        { q: 'What if I change my mind?',
+          a: 'If you cancel before I start work, your deposit is refunded in full. Once work has started, the deposit covers the work done. The terms and refund policy has the details.' },
+        { q: 'Do you work with clients in the US?',
+          a: 'Yes. US clients pay in US dollars, and we work over email, WhatsApp and video calls. South Africa is 6 to 10 hours ahead of the US, so your morning is my afternoon, and I reply within one working day.' },
+        { q: 'Do you work with businesses outside Pretoria?',
+          a: 'Yes. Everything runs online, so I work with businesses anywhere in South Africa, and further away too.' },
+      ];
+    },
+
+    init() { this.initSite(); },
+  };
+}
+</script>
+
+</body>
+</html>

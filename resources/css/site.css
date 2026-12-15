@@ -92,3 +92,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--accent)); o
 /* reading progress bar */
 .read-progress { position: fixed; top: 0; left: 0; height: 4px; width: 100%; z-index: 70; transform-origin: left; transform: scaleX(0);
   background: linear-gradient(90deg, #052530, #4C7275, #A9D3CB); }
+
+/* Elements switched off from SITE settings in site.js stay hidden, whatever their display class */
+[hidden] { display: none !important; }
+
+/* ── Floating WhatsApp button (added by site.js once a number is set) ── */
+.wa-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 65; display: flex; align-items: center; gap: .6rem;
+  height: 3.5rem; padding: 0 1.05rem; border-radius: 9999px; background: #A9D3CB; color: #041421;
+  box-shadow: 0 18px 40px -14px rgba(4, 20, 33, .55), 0 0 0 1px rgba(4, 20, 33, .08);
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), background-color .2s; animation: fab-in .6s cubic-bezier(.2, .8, .2, 1) .8s both; }
+.wa-fab svg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; }
+.wa-fab:hover { background: #BFE0DA; transform: translateY(-3px); }
+.wa-fab-label { font-size: .875rem; font-weight: 500; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .35s ease; }
+.wa-fab:hover .wa-fab-label, .wa-fab:focus-visible .wa-fab-label { max-width: 10rem; }
+.dark .wa-fab { box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .12); }
+@keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.9); } }
+@media print { .wa-fab { display: none; } }
+
+/* sideways-scrolling rows without a visible scrollbar */
+.no-scrollbar { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* smaller WhatsApp button on phones, so it covers less of the page */
+@media (max-width: 640px) {
+  .wa-fab { right: .9rem; bottom: .9rem; height: 3rem; padding: 0 .8rem; }
+  .wa-fab svg { width: 1.3rem; height: 1.3rem; }
+  .wa-fab-label { display: none; }
+}
