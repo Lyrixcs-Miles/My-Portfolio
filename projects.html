@@ -156,9 +156,9 @@
               <template x-if="!p.url">
                 <span class="text-sm text-muted dark:text-muted-dark px-1" x-text="p.linkLabel"></span>
               </template>
-              <template x-if="p.extra">
-                <a :href="p.extra.href" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center text-sm font-medium px-4 py-2 rounded-full border border-line-strong dark:border-white/15 hover:border-jaca dark:hover:border-lilac transition-colors" x-text="p.extra.label"></a>
+              <template x-for="x in (p.extras || [])" :key="x.href">
+                <a :href="x.href" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center text-sm font-medium px-4 py-2 rounded-full border border-line-strong dark:border-white/15 hover:border-jaca dark:hover:border-lilac transition-colors" x-text="x.label"></a>
               </template>
               <template x-if="p.gallery">
                 <button type="button" @click="openGallery(p)"
@@ -279,7 +279,10 @@ function projects() {
               tags: ["Web app", "React", "Node.js", "Supabase"],
               year: "2025–2026",
               desc: "Shipping app for South African Shopify stores: book The Courier Guy, print labels and track parcels without leaving Shopify. Live on the Shopify App Store, free to install.",
-              extra: { href: "https://apps.shopify.com/curship", label: "Install on Shopify ↗" },
+              extras: [
+                { href: "https://apps.shopify.com/curship", label: "Install on Shopify ↗" },
+                { href: "https://curship.vercel.app", label: "Try the demo ↗" },
+              ],
               panel: "from-zinc-900 via-zinc-800 to-zinc-600",
               url: "case-study.html",
               external: false,

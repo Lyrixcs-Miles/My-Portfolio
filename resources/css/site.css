@@ -119,3 +119,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid rgb(var(--accent)); o
   .wa-fab svg { width: 1.3rem; height: 1.3rem; }
   .wa-fab-label { display: none; }
 }
+
+/* buttons inside blog posts keep their own look */
+.prose-j .not-prose a { text-decoration: none; }
+.prose-j .not-prose a.bg-sun, .dark .prose-j .not-prose a.bg-sun { color: #061019; }

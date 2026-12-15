@@ -237,7 +237,7 @@
         <template x-for="(w, j) in strip" :key="n + w">
           <span class="flex items-center">
             <span class="font-display font-bold text-2xl md:text-4xl tracking-tight px-6" :class="j % 2 ? 'stroke-text' : ''" x-text="w"></span>
-            <span class="w-3 h-3 md:w-4 md:h-4 rounded-full" :class="projects[j % 7].bg + ' ring-1 ring-line-strong dark:ring-white/15'"></span>
+            <span class="w-3 h-3 md:w-4 md:h-4 rounded-full" :class="projects[j % projects.length].bg + ' ring-1 ring-line-strong dark:ring-white/15'"></span>
           </span>
         </template>
       </div>
@@ -567,6 +567,11 @@ function app() {
         img: 'resources/imgs/projects/azhyre-shower-heads.webp',
         desc: 'My own brand’s store for filtered shower heads and bundles: storefront, products and store settings.',
         links: [{ label: 'Visit the store', href: 'https://azhyretech.co.za', primary: true }] },
+      { name: "Pearl's Candy", kind: 'Online shop, client', year: '2026', swatch: 'Foam', hex: '#F5F7F7',
+        bg: 'bg-paper', fg: 'text-ink', btn: 'bg-night text-white',
+        img: 'resources/imgs/projects/pearls-v3.webp',
+        desc: 'Version 3 of an online shop for a sweets and slushie spot in Orlando West: a poster landing page and a shop carousel. Customers fill a bag, mix their own slushie and send the order to the shop on WhatsApp.',
+        links: [{ label: 'Visit the shop', href: 'https://candycorner.azhyre.co.za', primary: true }, { label: 'See all 3 versions', href: 'projects.html' }] },
     ],
 
     reviews: [
